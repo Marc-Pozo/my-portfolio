@@ -1,0 +1,115 @@
+@import "tailwindcss";
+
+@layer base {
+  *, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    scrollbar-width: none; /* Firefox */
+  }
+
+  html::-webkit-scrollbar {
+    display: none; /* Chrome, Safari, Edge */
+  }
+
+  body {
+    background: #111111;
+    overscroll-behavior: none;
+    color: #ffffff;
+    font-family: 'Inter', system-ui, sans-serif;
+    font-size: 16px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  #root {
+    background: #111111;
+    min-height: 100vh;
+  }
+
+  a {
+    text-decoration: none;
+    color: inherit;
+  }
+
+  ul {
+    list-style: none;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: 'Sora', 'Inter', system-ui, sans-serif;
+    font-weight: 700;
+    line-height: 1.2;
+    color: #ffffff;
+  }
+
+  p {
+    color: rgba(255, 255, 255, 0.55);
+    line-height: 1.7;
+  }
+}
+
+/* Ensure reCAPTCHA badge is above all content */
+.grecaptcha-badge {
+  z-index: 10;
+}
+
+/* Hero grid background - too complex for inline Tailwind */
+.hero-grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+  background-size: 9.2vh 9.2vh;
+  pointer-events: none;
+}
+
+@keyframes glow-pulse {
+  0%, 100% { opacity: 0.45; }
+  50%       { opacity: .5; }
+}
+
+.hero-grid::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse 50% 80% at 50% 0%, rgba(167, 139, 250, .4) 5%, rgba(167, 139, 250, .4) 20%, transparent 100%);
+  animation: glow-pulse 3s ease-in-out infinite;
+}
+
+/* Sparkle decorations */
+.sparkle {
+  position: absolute;
+  color: rgba(255, 255, 255, 0.25);
+  pointer-events: none;
+  user-select: none;
+  font-style: normal;
+}
+
+.sparkle-1  { top: 22%; left: 8%; font-size: 22px; }
+.sparkle-2  { top: 18%; right: 10%; font-size: 16px; color: rgba(167, 139, 250, 0.5); }
+.sparkle-3  { bottom: 28%; left: 15%; font-size: 30px; color: rgba(255, 255, 255, 0.12); }
+.sparkle-4  { bottom: 20%; right: 8%; font-size: 18px; color: rgba(240, 171, 252, 0.4); }
+.sparkle-contact-1 { top: 24px; right: 14%; font-size: 20px; }
+.sparkle-contact-2 { bottom: 40px; left: 8%; font-size: 32px; color: rgba(255, 255, 255, 0.12); }
+.sparkle-contact-3 { top: 50%; right: 6%; font-size: 14px; color: rgba(167, 139, 250, 0.5); }
+
+/* Scroll arrow animation */
+@keyframes arrow-bounce {
+  0%, 100% { transform: translateX(-50%) translateY(0); }
+  50%       { transform: translateX(-50%) translateY(10px); }
+}
+
+.animate-arrow-bounce {
+  animation: arrow-bounce 2s ease-in-out infinite;
+}
+
+/* Project card alternating column order */
+.project-card:nth-child(even) .project-image { order: 2; }
+.project-card:nth-child(even) .project-info  { order: 1; }
